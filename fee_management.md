@@ -1,10 +1,11 @@
-# Fee Management Module Whitepaper
+# Fee Management Module
 
 - Module: `fee_management`
 - Objects: `SubjectFee`, `Particular`, `FeeStructure`, `Invoice`, `Payment`, `WorkloadRate`, `Bonus`, `EarningsConfig`, `DeductionConfig`, `TeacherPayroll`, `FeeManager`
 - Related: `main.AdminPortal`, `student_management`, `teacher_management`, `utils`
 
 ## Data Objects
+
 - `SubjectFee(subject: str, amount: float)`
 - `Particular(name: str, amount: float, description: str = "")`
 - `Invoice(invoice_id: str, student_id: str, course_code: str, year: int, ...)`
@@ -16,18 +17,26 @@
 - `TeacherPayroll(payroll_id: str, teacher_id: str, payout_period: str)`
 
 ## Class: FeeStructure
+
 ### Constructor
+
 - `__init__(course_code: str, year: int)`
+
 ### Methods
+
 - `add_subject_fee(subject: str, amount: float) -> Tuple[bool, str]`
 - `add_particular(particular_name: str) -> Tuple[bool, str]`
 - `remove_particular(particular_name: str) -> Tuple[bool, str]`
 - `get_section_key() -> str`
 
 ## Class: FeeManager
+
 ### Responsibilities
+
 Manages fee structures, invoice generation, payments, and teacher payroll.
+
 ### Public API (selected)
+
 - Persistence: `save_data()`
 - Particulars CRUD: `create_particular`, `get_particular`, `list_particulars`, `update_particular`, `delete_particular`
 - Fee structures: `create_fee_structure`, `get_fee_structure`, `list_fee_structures`, `add_subject_fee_to_structure`, `add_particular_to_structure`, `remove_particular_from_structure`, `calculate_total_fee`, `get_fee_breakdown`, `delete_fee_structure`
@@ -39,11 +48,13 @@ Manages fee structures, invoice generation, payments, and teacher payroll.
 - Reporting: `get_total_fees_collected`, `get_outstanding_fees`, `get_total_payroll_expenses`, `get_financial_summary`
 
 ### Interactions
+
 - Consumes `CourseManager` section data and `StudentManager` rosters.
 - Payroll influenced by `TeacherManager` schedules and workloads.
 - Uses `utils` for persistence and ID generation.
 
 ## Usage Example
+
 ```
 from fee_management import FeeManager
 fm = FeeManager()
@@ -52,6 +63,7 @@ fm.add_subject_fee_to_structure("BSCS", 1, "Math 101", 1500.0)
 ```
 
 ## See Also
+
 - [Admin & Courses](main.md)
 - [Student Management](student_management.md)
 - [Teacher Management](teacher_management.md)

@@ -1,27 +1,38 @@
-# Student Management Module Whitepaper
+# Student Management Module
 
 - Module: `student_management`
 - Objects: `Student`, `StudentManager`
 - Related: `utils`, `main.AdminPortal`, `portal.UserPortal`, `communication`
 
 ## Class: Student
+
 ### Constructor
+
 - `__init__(student_id: str, name: str, contact: str, section: str)`
   - Initializes base profile and section assignment.
+
 ### Methods
+
 - `to_dict() -> Dict`
   - Serializes student attributes.
 
 ## Class: StudentManager
+
 ### Responsibilities
+
 Manages student lifecycle: CRUD, enrollment, attendance, activities, exams, grades, and GPA.
+
 ### Constructor
+
 - `__init__()`
   - Loads students and academic records from persistence.
+
 ### Persistence
+
 - Files under `data/students.pkl`, `data/academics.pkl` (exact names per implementation).
 
 ### Public API
+
 - `save_students() -> None`
 - `create_student(name: str, contact: str, section: str) -> Tuple[bool, str]`
 - `get_student(student_id: str) -> Optional[Student]`
@@ -48,10 +59,12 @@ Manages student lifecycle: CRUD, enrollment, attendance, activities, exams, grad
 - `get_gpa(student_id: str) -> Optional[float]`
 
 ### Interactions
+
 - Uses `utils.calculate_activity_score`, `utils.calculate_subject_grade`, `utils.get_gpa`.
 - Integrates with teacher schedules and portal flows for attendance and grading.
 
 ## Usage Example
+
 ```
 from student_management import StudentManager
 sm = StudentManager()
@@ -62,6 +75,7 @@ sm.enroll_subject(student.student_id, "Math 101")
 ```
 
 ## See Also
+
 - [Teacher Management](teacher_management.md)
 - [Portal](portal.md)
 - [Utilities](utils.md)

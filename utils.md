@@ -1,9 +1,10 @@
-# Utilities Module Whitepaper
+# Utilities Module
 
 - Module: `utils`
 - Purpose: Common helpers for persistence, validation, formatting, inputs, and math.
 
 ## Functions
+
 - `ensure_data_dir() -> None`
   - Creates `data/` if missing.
 - `save_to_pickle(file_path: str, data: Any) -> None`
@@ -44,8 +45,10 @@
   - Paginated list display; returns navigation selection.
 
 ## Interactions
+
 - Used across portals and managers for IO, persistence, and math.
 
 ## See Also
+
 - [Auth](auth.md)
 - [Admin & Courses](main.md)

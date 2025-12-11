@@ -1,27 +1,39 @@
-# Teacher Management Module Whitepaper
+# Teacher Management Module
 
 - Module: `teacher_management`
 - Objects: `Teacher`, `Schedule`, `TeacherManager`
 - Related: `main.CourseManager`, `portal.UserPortal`, `fee_management.TeacherPayroll`
 
 ## Class: Teacher
+
 ### Constructor
+
 - `__init__(teacher_id: str, name: str, email: str, phone: str)`
+
 ### Methods
+
 - `to_dict() -> Dict`
 
 ## Class: Schedule
+
 ### Constructor
+
 - `__init__(subject: str, day: str, start_time: str, end_time: str, room: str)`
+
 ### Methods
+
 - `to_dict() -> Dict`
 - `overlaps_with(other: Schedule) -> bool`
   - Detects time conflicts.
 
 ## Class: TeacherManager
+
 ### Responsibilities
+
 Manages teacher profiles, qualifications, subject assignments, section assignments, schedules, and leave requests.
+
 ### Public API (selected)
+
 - `save_teachers() -> None`
 - `create_teacher(name: str, email: str, phone: str) -> Tuple[bool, str]`
 - `get_teacher(teacher_id: str) -> Optional[Teacher]`
@@ -43,11 +55,13 @@ Manages teacher profiles, qualifications, subject assignments, section assignmen
 - `get_leave_requests(teacher_id: str) -> Optional[List[Dict]]`
 
 ### Interactions
+
 - Coordinates with `main.CourseManager` for section/subject relationships.
 - Feeds into `fee_management.TeacherPayroll` via workloads.
 - Used by `portal.UserPortal` for teacher-facing menus.
 
 ## Usage Example
+
 ```
 from teacher_management import TeacherManager
 tm = TeacherManager()
@@ -57,6 +71,7 @@ tm.add_subject(t.teacher_id, "Math 101")
 ```
 
 ## See Also
+
 - [Admin & Courses](main.md)
 - [Fee Management](fee_management.md)
 - [Portal](portal.md)
