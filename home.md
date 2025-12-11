@@ -1,5 +1,7 @@
 # Student Management System Wiki
 
+**[→ System Overview](overview.md)**
+
 This wiki documents the architecture, objects, and interfaces of the Student Management System. It provides formal, whitepaper-style descriptions of modules, classes, functions, and their relationships. Each page links to related components for navigability.
 
 ## Scope and Audience
@@ -19,6 +21,7 @@ This wiki documents the architecture, objects, and interfaces of the Student Man
 - [Admin & Courses](main.md)
 
 ## Layman Summary
+
 For a plain-language explanation of what each part does and how they fit together, see the [System Overview](overview.md).
 
 ## Object Index
